@@ -139,7 +139,7 @@ The following can be changed:
 	<figcaption>Figure 6: Priors panel.</figcaption>
 
 
-The Yule Skyline Collapse is a mixture of skyline version of Yule tree prior that integrates out birth rate parameters under a gamma prior and spike distribution on internal node heights. It has the following options:
+The Yule Skyline Collapse (from the `speedemon` package) is a mixture of skyline version of Yule tree prior that integrates out birth rate parameters under a gamma prior and spike distribution on internal node heights. It has the following options:
 
 * epsilon: collapse height value below wich taxa are considered to be the same species. It may be useful to run the analysis with different values to see how sensitive the species assignments are under different settings. See section `User guide for selecting threshold &epsilon;` of Douglas & Bouckaert, 2022 on how to set epsilon.
 * weight: mixture weight between Yule and spike density. Can be estimated (recommended).
@@ -152,7 +152,7 @@ The Yule Skyline Collapse is a mixture of skyline version of Yule tree prior tha
 
 Note that at the bottom of the screen is a button to `+ Add priors`. This allows adding monophyletic constraints and other priors.
 
-> Leave all values as is, and switch to the `MCMC` tab. Change chain length to 1 million.
+> Leave all values as is, and switch to the `MCMC` tab. Shorten the chain length to 1 million.
 
 ![BEAUti-mcmc](figures/BEAUti-mcmc.png)
 	<figcaption>Figure 7: MCMC settings.</figcaption>
@@ -173,31 +173,28 @@ This causes the operators on rates to be selected more often. Without increasing
 > Save the file to XML, say `speedemon.xml`. A copy of the file can be found [here](https://github.com/rbouckaert/speedemon/releases/download/publish/speedemon.xml).
 
 ```
-Topic for discussion: There is no tab for clock models, so a relaxed clock cannot 
-be set up in BEAUti.
-Why would a relaxed clock not be a good idea in combination with the snapper multi 
-species coalescent?
-```
-
+Question 1: There is no tab for clock models, so a relaxed clock cannot be set up in BEAUti. What issues may arise from using a relaxed clock in combination with the snapper multispecies coalescent?
 
 ```
-Topic for discussion: here, we changed the weights of operators deviating from 
+<!-- relaxed clocks branch rates, branch lengths and coalescent rates are interchangable, leading to unidentifiability -->
+
+```
+Question 2: here, we changed the weights of operators deviating from 
 the defaults.
 How would you know when and which operators to change in general?
 ```
-<!-- relaxed clocks branch rates, branch lengths and coalescent rates are interchangable, leading to unidentifiability -->
+
 
 ----
 
 ## Running BEAST
 
-Unfortunately, running this analysis will take too long...
-We will use the pre-cooked log files.
+Unfortunately, running this analysis will take too long... We will use the pre-cooked log files.
 
 > Download [speedemon.log](https://github.com/rbouckaert/speedemon/releases/download/publish/speedemon.log) and [speedemon.trees](https://github.com/rbouckaert/speedemon/releases/download/publish/speedemon.trees) for post-processing.
 
 ```
-Topic for discussion: running for a day is obviously too long for a tutorial.
+Question 3: running for a day is obviously too long for a tutorial.
 How long is too long for a real world analysis?
 ```
 <!-- since rerunning is almost always required, a month is the upper limit in practice -->
@@ -209,22 +206,12 @@ It is not possible beforehand to predict how many threads is optimal, so you hav
 
 
 ```
-Topic for discussion: what would be the effect of putting every taxon in its 
+Question 4: what would be the effect of putting every taxon in its 
 own species and let the analysis decide which taxa group together?
 ```
 <!-- more power to detect anomalies, takes a lot longer, may lead to convergence issues -->
 
 
-```
-Topic for discussion: the long runtime does not seem an improvement on running 
-a fixed small number of hypotheses and estimating the marginal likelihoods for 
-each of them.
-Are there benefits/disadvantages of this approach over the collapse model 
-(hint look at taxon `eng_CA2_20` in the results).
-```
-
-<!-- many more hypotheses are tested, not just a limited number of fixed hypotheses 
--->
 
 ----
 
@@ -239,9 +226,9 @@ Are there benefits/disadvantages of this approach over the collapse model
 	<figcaption>Figure 10: Trace of cluster count.</figcaption>
 
 All ESSs look good, except for those of some coalescent rates. 
-This is because this is a combined log file of several other log files.
-The coalescent rates for the 5 taxa are numbered 1 to 5, and the one at the root is 9, but for the internal nodes there is no fixed numbering, so different runs can have different numberings.
-Combining these logs is fine if you are not interested in the coalescent rates/population sizes of internal branches.
+But this is not a problem -- the coalescent rates for the 5 taxa are numbered 1 to 5, and the one at the root is 9, but for the internal nodes (6,7,8) there is no fixed numbering, and the node numbers move around during MCMC. 
+So we do not expect the ESS to be high for the internal nodes.
+
 
 
 ### Visualise results 
@@ -251,10 +238,12 @@ Combining these logs is fine if you are not interested in the coalescent rates/p
 ![densitree](figures/densitree.png)
 	<figcaption>Figure 11: DensiTree of gecko analysis.</figcaption>
 
-It is already obvious that taxon `eng_CA2_20` is not part of the rest of the `eng` taxa.
+It is clear that taxon `eng_CA2_20` is not part of the rest of the `eng` taxa.
 It is not yet obvious whether it is part of the `kya` species, and/or whether `kya` and `fas` form a single species.
 For this, we use the `ClusterTreeSetAnalyser` app that comes with the `speedemon` package.
 	
+
+
 ### Testing species hypotheses
 	
 > Start `AppLauncher` -- this can be done in BEAUti using the `File => Launch Apps` menu.
@@ -269,6 +258,7 @@ For this, we use the `ClusterTreeSetAnalyser` app that comes with the `speedemon
 
 > Click the `Launch` button, and a window pops up with the `ClusterTreeSetAnalyser`
 > Click the `browse` button next to `Trees`, and select `speedemon.trees`.
+> Leave the `out` setting as default to see the output in the terminal, or set to a file to save to a text file.
 > Set `Burnin` to zero (since this is a combined log, no need to take away burn-in).
 > Set `Epsilon` to `1e-4`. This should be the same as used in the analysis set up in BEAUti.
 
@@ -294,7 +284,7 @@ The same output as above will be shown as above, but without having to point and
 
 
 ```
-Topic for discussion: How many species are there?
+Question 5: How many species are there?
 
 Did the eng2 species go where you expected? What could be the reason?
 ```
