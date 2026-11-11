@@ -52,7 +52,7 @@ We will set up an analysis in BEAUti using the snapper package and set up a mult
 
 ## Set up in BEAUti
 
-Before you begin, download the alignment from [here](https://raw.githubusercontent.com/BEAST2-Dev/SNAPP/master/examples/nexus/hemi129.nex).
+Before you begin, download the alignment from [here](https://raw.githubusercontent.com/BEAST2-Dev/SNAPP/refs/heads/master/src/main/resources/SNAPP/examples/nexus/hemi129.nex).
 This data is from East African geckos of the *Hemidactylus fasciatus* species.
 The geckos in question are specifically found in rainforest environments, and their geographic distribution aligns with the major rainforest areas in West and Central Africa.
 Allopatric divergence appears to be the main driving force behind speciation in this particular group. 
@@ -78,7 +78,7 @@ If no (reliable) data is available, a `-` is used, which is treated as missing d
 Thus, it has no effect on the species tree, but just increases the contribution to the uncertainty for the associated gene tree.
 
 For haploid species, a binary alignment (i.e. '0's and '1's only) can be used.
-An example can be found [here](https://raw.githubusercontent.com/BEAST2-Dev/SNAPP/master/examples/nexus/aflp_25.nex).
+An example can be found [here](https://raw.githubusercontent.com/BEAST2-Dev/SNAPP/refs/heads/master/src/main/resources/SNAPP/examples/nexus/aflp_25.nex).
 
 
 
