@@ -173,15 +173,17 @@ This causes the operators on rates to be selected more often. Without increasing
 > Save the file to XML, say `speedemon.xml`. A copy of the file can be found [here](https://github.com/rbouckaert/speedemon/releases/download/publish/speedemon.xml).
 
 ```
-Question 1: There is no tab for clock models, so a relaxed clock cannot be set up in BEAUti. What issues may arise from using a relaxed clock in combination with the snapper multispecies coalescent?
-
+Question 1: There is no tab for clock models, so a relaxed 
+clock cannot be set up in BEAUti. What issues may arise from 
+using a relaxed clock in combination with the snapper 
+multispecies coalescent?
 ```
 <!-- relaxed clocks branch rates, branch lengths and coalescent rates are interchangable, leading to unidentifiability -->
 
 ```
-Question 2: here, we changed the weights of operators deviating from 
-the defaults.
-How would you know when and which operators to change in general?
+Question 2: here, we changed the weights of operators deviating 
+from the defaults. How would you know when and which operators to
+change in general?
 ```
 
 
@@ -285,8 +287,8 @@ The same output as above will be shown as above, but without having to point and
 
 ```
 Question 5: How many species are there?
-
-Did the eng2 species go where you expected? What could be the reason?
+Did the eng2 species go where you expected? 
+What could be the reason?
 ```
 
 
